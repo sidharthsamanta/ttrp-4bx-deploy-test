@@ -23,3 +23,6 @@ test:             ## run every test, the same way GitHub Actions does
 
 score:
 	$(PY) -m src.staging_score
+
+serve:
+	$(PY) -m src.staging_serve
