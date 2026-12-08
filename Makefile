@@ -20,3 +20,9 @@ data:             ## build the dataset (the example only loads and checks orders
 
 test:             ## run every test, the same way GitHub Actions does
 	$(PY) .ttrp/run_tests.py
+
+score:
+	$(PY) -m src.staging_score
+
+serve:
+	$(PY) -m src.staging_serve

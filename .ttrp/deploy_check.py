@@ -1,6 +1,7 @@
 """Report batch and HTTP scoring checks for the TTRP hand-in."""
 import csv
 import hashlib
+from http.client import HTTPException
 import json
 import os
 import signal
@@ -60,7 +61,7 @@ def request(path, payload=None, timeout=10):
                 return response.status, None
     except HTTPError as exc:
         return exc.code, None
-    except (URLError, OSError):
+    except (URLError, OSError, HTTPException):
         return 0, None
 
 
@@ -131,7 +132,7 @@ def main():
             result['score'], scores = score_csv()
             if 'error' not in result['score'] and target('serve'):
                 result['serve'] = serve(scores)
-    except (OSError, subprocess.SubprocessError):
+    except Exception:
         if result['score'] is None:
             result['score'] = {'error': 'make score failed'}
         else:
