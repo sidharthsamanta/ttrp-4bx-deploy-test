@@ -40,6 +40,8 @@ Keep the repo **public**: TTRP reviews the exact commit you hand in.
 
 The check prints `TTRP-PIPELINE ran=data failed=-` and a line like `TTRP-TESTS passed=12 failed=0`. A hand-in needs at least one passing test and no failing test.
 
+**Deploy check.** When your Makefile has `score` (and later `serve`), the TTRP check also runs `make score`. It then starts `make serve` and asks your service for 5 customers. It prints the result on a line that starts with `TTRP-DEPLOY`. It never makes the check red by itself; TTRP reads it when you hand in.
+
 ## Rules
 - Use only the made-up data in `data/raw/`.
 - Never commit passwords, keys or tokens.

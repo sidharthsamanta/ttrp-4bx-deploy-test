@@ -23,6 +23,10 @@ jobs:
         run: python .ttrp/run_pipeline.py
       - name: Tests
         run: python .ttrp/run_tests.py
+      - name: TTRP deploy check (make score, then make serve, if your Makefile has them)
+        if: always()
+        timeout-minutes: 8
+        run: python .ttrp/deploy_check.py
       - name: TTRP outputs
         if: always()
         run: python .ttrp/summarise.py
